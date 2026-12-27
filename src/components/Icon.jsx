@@ -1,12 +1,12 @@
 import {
   ArrowUpRight, CaretLeft, CaretRight, Copy, DiscordLogo, GitFork, GithubLogo,
-  Pause, Play, SkipBack, SkipForward, SpeakerHigh, Star, TiktokLogo,
+  Pause, Play, SpeakerHigh, Star, TiktokLogo,
 } from '@phosphor-icons/react'
 
 const icons = {
   discord: DiscordLogo, github: GithubLogo, tiktok: TiktokLogo,
   copy: Copy, external: ArrowUpRight, left: CaretLeft, right: CaretRight,
-  play: Play, pause: Pause, prev: SkipBack, next: SkipForward,
+  play: Play, pause: Pause,
   volume: SpeakerHigh, star: Star, fork: GitFork,
 }
 

@@ -24,13 +24,12 @@ export const CONFIG = {
     contact: '/art/contact.webp',
   },
 
-  // music. leave src empty for a built in generated loop.
-  // to use your own, put the file in public/music and set src: '/music/name.mp3'
-  tracks: [
-    { title: 'still', src: '', notes: [[50, 57, 62, 65], [46, 53, 58, 62], [43, 50, 55, 58], [45, 52, 57, 61]] },
-    { title: 'gambit', src: '', notes: [[45, 52, 57, 60], [41, 48, 53, 57], [48, 55, 60, 64], [43, 50, 55, 59]] },
-    { title: 'the long night', src: '', notes: [[40, 47, 52, 55], [48, 52, 55, 59], [45, 48, 52, 57], [47, 51, 54, 57]] },
-  ],
+  // music, streamed through soundcloud's embedded player. swap the url to change the song
+  music: {
+    url: 'https://soundcloud.com/kloutts/wifiskeleton-cinco-de-mayo-was-a-nightmare-lol-normal-version',
+    title: 'cinco de mayo was a nightmare lol',
+    artist: 'wifiskeleton',
+  },
 
   // contact
   discordId: '549560988140175370',

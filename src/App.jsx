@@ -33,7 +33,7 @@ export default function App() {
   const [entered, setEntered] = useState(false)
   const [toast, setToast] = useState('')
   const timer = useRef(null)
-  const music = useMusic(CONFIG.tracks)
+  const music = useMusic()
   const presence = useLanyard(CONFIG.discordId)
   const github = useGithub(CONFIG.githubUsername)
   const contributions = useContributions(CONFIG.contributionsApi, CONFIG.githubUsername)
@@ -70,7 +70,7 @@ export default function App() {
           <Contact config={CONFIG} presence={presence} onCopy={copy} />
         </main>
       </div>
-      <Player music={music} />
+      <Player music={music} track={CONFIG.music} />
       <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center px-4">
         {toast && <p className="max-w-full rounded-full bg-paper px-5 py-2 font-bold break-all text-black shadow-lg">{toast}</p>}
       </div>

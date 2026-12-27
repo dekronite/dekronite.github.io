@@ -16,8 +16,8 @@ edit it
 
 music
 
-  the three tracks are generated in the browser.
-  to use your own, put mp3 files in public/music and set src in src/config.js
+  streams from soundcloud's embedded player.
+  change the song in src/config.js
 
 deploy
 
@@ -29,5 +29,6 @@ outside services (no api keys needed)
   discord presence    api.lanyard.rest, join discord.gg/lanyard first
   repos and profile   api.github.com, cached 30 minutes
   contribution count  github-contributions-api.jogruber.de
+  music               w.soundcloud.com
   snake               raw.githubusercontent.com, from my profile repo
   avatar              avatars.githubusercontent.com and cdn.discordapp.com
