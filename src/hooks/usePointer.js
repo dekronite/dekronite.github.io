@@ -14,8 +14,6 @@ export function usePointer() {
       now.y += (target.y - now.y) * 0.09
       root.style.setProperty('--mx', ((now.x / innerWidth) * 2 - 1).toFixed(3))
       root.style.setProperty('--my', ((now.y / innerHeight) * 2 - 1).toFixed(3))
-      root.style.setProperty('--px', `${now.x}px`)
-      root.style.setProperty('--py', `${now.y}px`)
       const moving = Math.abs(target.x - now.x) + Math.abs(target.y - now.y) > 0.5
       frame = moving ? requestAnimationFrame(tick) : 0
     }

@@ -64,16 +64,15 @@ export default function App() {
       <div inert={!entered}>
         <Nav brand={CONFIG.brand} />
         <main>
-          <Home config={CONFIG} github={github} contributions={contributions} presence={presence} active={entered} />
+          <Home config={CONFIG} github={github} contributions={contributions} presence={presence} />
           <About config={CONFIG} />
           <Projects config={CONFIG} github={github} contributions={contributions} />
           <Contact config={CONFIG} presence={presence} onCopy={copy} />
         </main>
       </div>
       <Player music={music} />
-      <div className="spot" aria-hidden="true" />
       <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center px-4">
-        {toast && <p className="max-w-full rounded bg-paper px-4 py-2 font-semibold break-all text-black shadow-[0_0_30px_#d4af37]">{toast}</p>}
+        {toast && <p className="max-w-full rounded-full bg-paper px-5 py-2 font-bold break-all text-black shadow-lg">{toast}</p>}
       </div>
     </div>
   )

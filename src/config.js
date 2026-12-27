@@ -7,11 +7,6 @@ export const CONFIG = {
 
   // home
   welcome: 'welcome',
-  bio: [
-    'i mess with low level stuff and game dev',
-    'mostly c and rust on linux',
-    'number1 lelouch glazer',
-  ],
 
   // about
   about: [
