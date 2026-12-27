@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { CONFIG } from './config.js'
+import { asset } from './lib/asset.js'
 import About from './components/About.jsx'
 import Contact from './components/Contact.jsx'
 import Gate from './components/Gate.jsx'
@@ -60,7 +61,7 @@ export default function App() {
 
   return (
     <div className={music.playing ? 'playing' : ''}>
-      {gate && <Gate title={CONFIG.siteName} art={CONFIG.art.hero} onEnter={enter} />}
+      {gate && <Gate title={CONFIG.siteName} art={asset(CONFIG.art.hero)} onEnter={enter} />}
       <div inert={!entered}>
         <Nav brand={CONFIG.brand} />
         <main>

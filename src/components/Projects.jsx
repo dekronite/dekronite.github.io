@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset.js'
 import { useRef, useState } from 'react'
 import Icon from './Icon.jsx'
 
@@ -106,10 +107,10 @@ function Languages({ repos }) {
 }
 
 function Snake({ url, username }) {
-  const [src, setSrc] = useState(url || '/snake.svg')
+  const [src, setSrc] = useState(url || asset('/snake.svg'))
   return (
     <a href={`https://github.com/${username}`} target="_blank" rel="noopener noreferrer" className="frame lift mt-4 block p-3 [--glow:#d1143c]">
-      <img src={src} width="748" height="104" alt="snake eating my contribution graph" onError={() => setSrc('/snake.svg')} className="h-auto w-full" />
+      <img src={src} width="748" height="104" alt="snake eating my contribution graph" onError={() => setSrc(asset('/snake.svg'))} className="h-auto w-full" />
     </a>
   )
 }
@@ -140,7 +141,7 @@ export default function Projects({ config, github, contributions }) {
           <Snake url={config.snakeUrl} username={config.githubUsername} />
         </div>
         <div className="flex justify-center">
-          <img src={config.art.projects} alt="c.c. standing with one arm across her waist" loading="lazy"
+          <img src={asset(config.art.projects)} alt="c.c. standing with one arm across her waist" loading="lazy"
             className="follow figure h-[44svh] w-auto object-contain [--glow:#7fbf4d] min-[900px]:h-[72svh]" />
         </div>
       </div>

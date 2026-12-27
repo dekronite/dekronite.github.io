@@ -1,9 +1,10 @@
+import { asset } from '../lib/asset.js'
 export default function About({ config }) {
   return (
     <section id="about" className="section [--glow:#9d5cff]" aria-labelledby="about-title">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-8 min-[900px]:grid-cols-[2fr_3fr]">
         <div className="flex justify-center">
-          <img src={config.art.about} alt="lelouch in the zero cape, holding the mask"
+          <img src={asset(config.art.about)} alt="lelouch in the zero cape, holding the mask"
             className="follow figure h-[38svh] w-auto object-contain min-[900px]:h-[76svh]" />
         </div>
         <div className="text-center">

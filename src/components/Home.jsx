@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset.js'
 import Presence from './Presence.jsx'
 
 const years = (created) => {
@@ -17,7 +18,7 @@ export default function Home({ config, github, contributions, presence }) {
 
   return (
     <section id="home" className="section [--glow:#9d5cff]" aria-labelledby="home-title">
-      <img src={config.art.hero} alt="c.c. looking out from behind her hair"
+      <img src={asset(config.art.hero)} alt="c.c. looking out from behind her hair"
         className="hero-art absolute inset-0 size-full object-cover object-[78%_top]" />
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/30 min-[900px]:hidden" />
       <div className="relative w-full max-w-[34rem] self-end min-[900px]:self-center">

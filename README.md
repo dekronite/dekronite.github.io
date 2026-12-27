@@ -21,8 +21,8 @@ music
 
 deploy
 
-  any static host works. build command: npm run build, folder: dist
-  set siteUrl in src/config.js to the real domain or link previews break
+  pushing to main builds and publishes to github pages (.github/workflows/pages.yml)
+  first time: settings, pages, source: github actions
 
 outside services (no api keys needed)
 

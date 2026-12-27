@@ -1,3 +1,4 @@
+import { asset } from '../lib/asset.js'
 import Avatar from './Avatar.jsx'
 import Icon from './Icon.jsx'
 import Presence from './Presence.jsx'
@@ -35,7 +36,7 @@ export default function Contact({ config, presence, onCopy }) {
 
   return (
     <section id="contact" className="section [--glow:#d1143c]" aria-labelledby="contact-title">
-      <img src={config.art.contact} alt="c.c. and lelouch lying together, his mask beside them" loading="lazy"
+      <img src={asset(config.art.contact)} alt="c.c. and lelouch lying together, his mask beside them" loading="lazy"
         className="absolute inset-0 size-full scale-110 object-cover object-[35%_center] [translate:calc(var(--mx,0)*-22px)_calc(var(--my,0)*-14px)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(0_0_0/0.25),rgb(0_0_0/0.75))]" />
       <div className="relative mx-auto flex w-full max-w-md flex-col items-center gap-4 self-end">

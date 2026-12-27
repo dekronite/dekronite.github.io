@@ -5,17 +5,19 @@ import { CONFIG } from './src/config.js'
 
 // writes meta tags into the static html, since link scrapers do not run js
 function meta() {
-  const image = `${CONFIG.siteUrl}/og.png`
+  // the pages workflow passes the real address
+  const site = (process.env.SITE_URL || CONFIG.siteUrl).replace(/\/$/, '')
+  const image = `${site}/og.png`
   const tag = (attrs) => ({ tag: 'meta', attrs, injectTo: 'head' })
   return {
     name: 'config-meta',
     transformIndexHtml: () => [
       { tag: 'title', children: CONFIG.title, injectTo: 'head' },
-      { tag: 'link', attrs: { rel: 'canonical', href: `${CONFIG.siteUrl}/` }, injectTo: 'head' },
+      { tag: 'link', attrs: { rel: 'canonical', href: `${site}/` }, injectTo: 'head' },
       tag({ name: 'description', content: CONFIG.description }),
       tag({ name: 'theme-color', content: CONFIG.themeColor }),
       tag({ property: 'og:type', content: 'profile' }),
-      tag({ property: 'og:url', content: `${CONFIG.siteUrl}/` }),
+      tag({ property: 'og:url', content: `${site}/` }),
       tag({ property: 'og:title', content: CONFIG.title }),
       tag({ property: 'og:description', content: CONFIG.description }),
       tag({ property: 'og:image', content: image }),
@@ -29,4 +31,4 @@ function meta() {
   }
 }
 
-export default defineConfig({ plugins: [react(), tailwindcss(), meta()] })
+export default defineConfig({ base: `${(process.env.BASE_PATH || '').replace(/\/$/, '')}/`, plugins: [react(), tailwindcss(), meta()] })
