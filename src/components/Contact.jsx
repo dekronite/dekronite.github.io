@@ -1,25 +1,20 @@
 import { asset } from '../lib/asset.js'
 import Avatar from './Avatar.jsx'
 import Icon from './Icon.jsx'
-import Presence from './Presence.jsx'
+import Presence, { StatusIcon } from './Presence.jsx'
 
 function Tile({ icon, label, url, onCopy, copy }) {
-  const body = (
-    <>
-      <Icon name={icon} className="size-9" />
-      <span className="text-base">{label}</span>
-    </>
-  )
-  const shape = 'frame flex h-24 w-full flex-col items-center justify-center gap-1'
   return (
-    <li className="relative">
-      {url
-        ? <a href={url} target="_blank" rel="noopener noreferrer" className={`${shape} lift`}>{body}</a>
-        : <span className={`${shape} opacity-60`}>{body}<span className="text-sm text-mute">not linked yet</span></span>}
+    <li className="flex flex-col items-center gap-1">
+      <a href={url} target="_blank" rel="noopener noreferrer" className="frame lift flex size-20 flex-col items-center justify-center !rounded-full">
+        <Icon name={icon} className="size-9" />
+        <span className="sr-only">{label}</span>
+      </a>
+      <span className="text-sm font-bold">{label}</span>
       {copy && (
         <button onClick={() => onCopy(copy)} aria-label={`copy ${label}`} title={`copy ${label}`}
-          className="absolute top-2 right-2 z-10 rounded-full p-1.5 text-mute hover:bg-paper/10 hover:text-paper">
-          <Icon name="copy" className="size-3.5" />
+          className="rounded-full px-3 text-sm text-mute hover:text-paper">
+          copy
         </button>
       )}
     </li>
@@ -38,13 +33,18 @@ export default function Contact({ config, presence, onCopy }) {
     <section id="contact" className="section" aria-labelledby="contact-title">
       <img src={asset(config.art.contact)} alt="c.c. and lelouch lying together, his mask beside them" loading="lazy"
         className="absolute inset-0 size-full object-cover object-[35%_center]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(0_0_0/0.25),rgb(0_0_0/0.75))]" />
+      <div className="absolute inset-0 bg-black/60" />
       <div className="relative mx-auto flex w-full max-w-md flex-col items-center gap-4">
         <h2 id="contact-title" className="sr-only">contact</h2>
-        <Avatar src={avatar} name={config.username} className="size-28 rounded-full border-2 border-gold" />
-        <p className="font-display text-2xl">{user?.global_name || config.username}</p>
-        <Presence presence={presence} className="w-full" />
-        <ul className="grid w-full grid-cols-3 gap-3">
+        <div className="reveal relative">
+          <Avatar src={avatar} name={config.username} className="size-24 rounded-full border-2 border-gold" />
+          <span className="absolute right-0 bottom-0 rounded-full bg-black p-1"><StatusIcon status={presence.data?.discord_status} className="size-5" /></span>
+        </div>
+        <p className="reveal font-display text-3xl font-extrabold" style={{ '--i': 1 }}>{user?.global_name || config.username}</p>
+        <div className="reveal w-full" style={{ '--i': 2 }}>
+          <Presence presence={presence} className="max-h-[28svh] w-full" />
+        </div>
+        <ul className="reveal flex items-start justify-center gap-8" style={{ '--i': 3 }}>
           <Tile icon="discord" label="discord" url={discord} onCopy={onCopy} copy={config.discordHandle || discord} />
           <Tile icon="tiktok" label="tiktok" url={config.tiktokUrl} />
           <Tile icon="github" label="github" url={github} onCopy={onCopy} copy={config.githubUsername} />

@@ -13,6 +13,8 @@ edit it
   everything personal is in src/config.js
   art is in public/art, cursor is public/cursor.cur
   public/og.png is the link preview image
+  public/tab.json is the tab title and the comeback messages
+  public/icon-*.png are the tab icons
 
 music
 

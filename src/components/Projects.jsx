@@ -24,7 +24,7 @@ function Repos({ repos }) {
   const go = (by) => track.current.scrollBy({ left: by * track.current.clientWidth })
 
   return (
-    <div className="frame flex h-64 flex-col" aria-label="repositories" role="group">
+    <div className="frame flex h-64 flex-col sm:col-span-1" aria-label="repositories" role="group">
       <ul ref={track} tabIndex={0} aria-label="repository cards, scroll sideways"
         onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
         className="hide-scrollbar flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto scroll-smooth">
@@ -68,7 +68,7 @@ function Numbers({ github, contributions, profile }) {
     ['this year', contributions],
   ]
   return (
-    <a href={profile} target="_blank" rel="noopener noreferrer" className="frame lift flex h-full flex-col p-4 sm:h-64">
+    <a href={profile} target="_blank" rel="noopener noreferrer" className="press flex h-full flex-col p-2 sm:h-64">
       <h3 className="font-display text-xl">stats</h3>
       <dl className="mt-2 flex flex-1 flex-col justify-around">
         {rows.map(([label, value]) => (
@@ -88,7 +88,7 @@ function Languages({ repos, profile }) {
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 4)
   const total = top.reduce((n, [, c]) => n + c, 0)
   return (
-    <a href={`${profile}?tab=repositories`} target="_blank" rel="noopener noreferrer" className="frame lift flex h-full flex-col p-4 sm:h-64">
+    <a href={`${profile}?tab=repositories`} target="_blank" rel="noopener noreferrer" className="press flex h-full flex-col p-2 sm:h-64">
       <h3 className="font-display text-xl">languages</h3>
       {!total && <p className="mt-3 text-mute">no language data yet</p>}
       <ul className="mt-2 flex flex-1 flex-col justify-around">
@@ -108,8 +108,8 @@ function Languages({ repos, profile }) {
 function Snake({ url, username }) {
   const [src, setSrc] = useState(url || asset('/snake.svg'))
   return (
-    <a href={`https://github.com/${username}`} target="_blank" rel="noopener noreferrer" className="frame lift mt-4 block p-3">
-      <img src={src} width="748" height="104" alt="snake eating my contribution graph" onError={() => setSrc(asset('/snake.svg'))} className="h-auto w-full" />
+    <a href={`https://github.com/${username}`} target="_blank" rel="noopener noreferrer" className="press mt-5 block">
+      <img src={src} width="748" height="104" alt="snake eating my contribution graph" onError={() => setSrc(asset('/snake.svg'))} className="h-auto w-full rounded-2xl" />
     </a>
   )
 }
@@ -125,21 +125,23 @@ export default function Projects({ config, github, contributions }) {
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 min-[900px]:grid-cols-[2.2fr_1fr]">
         <div className="min-w-0">
-          <h2 id="projects-title" className="mb-5 font-display text-3xl font-bold sm:text-5xl">projects, my github</h2>
+          <h2 id="projects-title" className="reveal mb-5 font-display text-4xl font-extrabold sm:text-6xl">projects</h2>
           {status !== 'ok' && status !== 'loading' && (
             <p role="status" className="mb-3 text-gold">
               {status === 'stale' ? 'github is unreachable, showing saved data. ' : limited ? 'github rate limit reached. ' : 'could not load github. '}
               <button onClick={retry} className="underline underline-offset-4">try again</button>
             </p>
           )}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="reveal grid grid-cols-1 gap-6 sm:grid-cols-[1.4fr_1fr_1fr]" style={{ '--i': 1 }}>
             {status === 'loading' ? <div className="skeleton h-64" role="status" aria-label="loading repositories" /> : <Repos repos={shown} />}
             <Numbers github={github} contributions={contributions} profile={profile} />
             <Languages repos={repos} profile={profile} />
           </div>
-          <Snake url={config.snakeUrl} username={config.githubUsername} />
+          <div className="reveal" style={{ '--i': 2 }}>
+            <Snake url={config.snakeUrl} username={config.githubUsername} />
+          </div>
         </div>
-        <div className="flex justify-center">
+        <div className="reveal flex justify-center" style={{ '--i': 3 }}>
           <img src={asset(config.art.projects)} alt="c.c. standing with one arm across her waist" loading="lazy"
             className="follow figure h-[44svh] w-auto object-contain min-[900px]:h-[72svh]" />
         </div>

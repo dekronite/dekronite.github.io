@@ -8,8 +8,8 @@
   --color-lime: #b5e286;
   --color-paper: #ede7d9;
   --color-mute: #b0a8bd;
-  --font-sans: 'Nunito', system-ui, sans-serif;
-  --font-display: 'Comfortaa', 'Nunito', sans-serif;
+  --font-sans: 'M PLUS Rounded 1c', system-ui, sans-serif;
+  --font-display: 'M PLUS Rounded 1c', system-ui, sans-serif;
 }
 
 html { background: #000; color-scheme: dark; scroll-behavior: smooth; scroll-snap-type: y proximity; }
@@ -24,11 +24,16 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; color: va
   display: flex; align-items: center; padding: 5.5rem 1.25rem 7.5rem; }
 @media (min-width: 900px) { .section { padding: 5rem 5vw 2rem; } }
 
-.frame { position: relative; border: 1px solid rgb(237 231 217 / 0.14); border-radius: 1.5rem;
-  background: rgb(18 12 28 / 0.8);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  transition: border-color .25s, transform .25s; }
-.lift:hover, .lift:focus-visible { transform: translateY(-3px); border-color: rgb(212 175 55 / 0.7); }
+.frame { position: relative; border-radius: 1.25rem; background: #15101c; transition: background-color .2s, transform .2s; }
+.lift:hover, .lift:focus-visible { background: #221a2e; transform: translateY(-3px); }
+.press { transition: color .2s, transform .2s; }
+.press:hover { transform: translateY(-3px); }
+.lift:active, .press:active, button:active { scale: 0.96; }
+
+.section:not(.in) .reveal { opacity: 0; }
+.section.in .reveal { animation: rise .55s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 80ms); }
+.intro { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; translate: 0 22px; } }
 
 .follow { transform: perspective(900px)
     translate3d(calc(var(--mx, 0) * var(--reach, 26px)), calc(var(--my, 0) * var(--reach, 26px) * 0.6), 0)
@@ -44,4 +49,5 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; color: va
   html { scroll-behavior: auto; scroll-snap-type: y proximity; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .follow { transform: none; }
+  .section:not(.in) .reveal { opacity: 1; }
 }

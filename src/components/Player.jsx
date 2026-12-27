@@ -8,7 +8,7 @@ const embed = (url) =>
 export default function Player({ music, track }) {
   const { status, playing, blocked, time, volume } = music
   return (
-    <aside aria-label="music player" className="frame !fixed right-3 bottom-3 left-3 z-40 px-4 py-3 sm:left-auto sm:w-80">
+    <aside aria-label="music player" className="intro frame !fixed right-3 bottom-3 left-3 z-40 px-4 py-3 sm:left-auto sm:w-80">
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1 leading-tight">
           <p className="truncate font-display text-base">{track.title}</p>

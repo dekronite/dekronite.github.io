@@ -21,20 +21,22 @@ export default function Home({ config, github, contributions, presence }) {
     <section id="home" className="section" aria-labelledby="home-title">
       <img src={asset(config.art.hero)} alt="c.c. looking out from behind her hair"
         className="absolute inset-0 size-full object-cover object-[78%_top]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/30 min-[900px]:hidden" />
+      <div className="absolute inset-0 bg-black/65 min-[900px]:hidden" />
       <div className="relative w-full max-w-[34rem] self-end min-[900px]:self-center">
-        <h2 id="home-title" className="font-display text-5xl font-bold sm:text-7xl">{config.welcome}</h2>
-        <ul className="mt-8 grid grid-cols-3 gap-3">
+        <h2 id="home-title" className="reveal font-display text-6xl font-extrabold sm:text-8xl">{config.welcome}</h2>
+        <ul className="reveal mt-5 flex items-start gap-7" style={{ '--i': 1 }}>
           {stats.map(([label, value, url]) => (
             <li key={label}>
-              <a href={url} target="_blank" rel="noopener noreferrer" className="frame lift flex h-full flex-col justify-center p-3 text-center">
-                <span className="font-display text-3xl font-bold sm:text-4xl">{value}</span>
-                <span className="text-sm leading-tight text-mute sm:text-base">{label}</span>
+              <a href={url} target="_blank" rel="noopener noreferrer" className="press block">
+                <span className="block text-4xl font-extrabold text-lime">{value}</span>
+                <span className="block max-w-32 text-sm leading-tight text-paper">{label}</span>
               </a>
             </li>
           ))}
         </ul>
-        <Presence presence={presence} className="mt-6 w-full sm:w-80" />
+        <div className="reveal mt-7" style={{ '--i': 2 }}>
+          <Presence presence={presence} className="max-h-[36svh] w-full sm:w-96" />
+        </div>
       </div>
     </section>
   )

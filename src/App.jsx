@@ -13,6 +13,8 @@ import { useGithub } from './hooks/useGithub.js'
 import { useLanyard } from './hooks/useLanyard.js'
 import { useMusic } from './hooks/useMusic.js'
 import { usePointer } from './hooks/usePointer.js'
+import { useReveal } from './hooks/useReveal.js'
+import { useTabTitle } from './hooks/useTabTitle.js'
 
 async function copyText(text) {
   try {
@@ -38,6 +40,8 @@ export default function App() {
   const github = useGithub(CONFIG.githubUsername)
   const contributions = useContributions(CONFIG.contributionsApi, CONFIG.githubUsername)
   usePointer()
+  useReveal(entered)
+  useTabTitle(CONFIG.title)
 
   useEffect(() => {
     document.documentElement.style.overflow = entered ? '' : 'hidden'
@@ -58,7 +62,7 @@ export default function App() {
   }, [])
 
   return (
-    <div className={music.playing ? 'playing' : ''}>
+    <div>
       {gate && <Gate title={CONFIG.siteName} art={asset(CONFIG.art.hero)} onEnter={enter} />}
       <div inert={!entered}>
         <Nav brand={CONFIG.brand} />
