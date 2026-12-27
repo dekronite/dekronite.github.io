@@ -1,9 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource/cinzel/600.css'
-import '@fontsource/cinzel/800.css'
-import '@fontsource/eb-garamond/400.css'
-import '@fontsource/eb-garamond/600.css'
+import '@fontsource/comfortaa/600.css'
+import '@fontsource/comfortaa/700.css'
+import '@fontsource/nunito/400.css'
+import '@fontsource/nunito/700.css'
 import './index.css'
 import App from './App.jsx'
 
