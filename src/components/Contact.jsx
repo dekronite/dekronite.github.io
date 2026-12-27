@@ -17,7 +17,7 @@ function Tile({ icon, label, url, glow, onCopy, copy }) {
         : <span className={`${shape} opacity-60`}>{body}<span className="text-sm text-mute">not linked yet</span></span>}
       {copy && (
         <button onClick={() => onCopy(copy)} aria-label={`copy ${label}`} title={`copy ${label}`}
-          className="absolute top-1 right-1 z-10 rounded p-1.5 text-mute hover:bg-paper/10 hover:text-paper">
+          className="absolute top-2 right-2 z-10 rounded-full p-1.5 text-mute hover:bg-paper/10 hover:text-paper">
           <Icon name="copy" className="size-3.5" />
         </button>
       )}

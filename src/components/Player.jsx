@@ -6,7 +6,7 @@ export default function Player({ music }) {
   const { track, playing, time, volume } = music
   const button = 'flex size-9 items-center justify-center rounded-full hover:bg-paper/10'
   return (
-    <aside aria-label="music player" className="frame !fixed right-3 bottom-3 left-3 z-40 px-3 py-2 [--glow:#d1143c] sm:left-auto sm:w-80">
+    <aside aria-label="music player" className="frame !fixed right-3 bottom-3 left-3 z-40 px-4 py-3 [--glow:#d1143c] sm:left-auto sm:w-80">
       <div className="flex items-center gap-1">
         <div className="min-w-0 flex-1 leading-tight">
           <p className="truncate font-display text-base">{track.title}</p>

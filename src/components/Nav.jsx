@@ -15,13 +15,13 @@ export default function Nav({ brand }) {
   }, [])
 
   return (
-    <nav aria-label="main" className="fixed inset-x-0 top-0 z-20 flex h-16 items-center justify-between border-b border-gold/30 bg-black/75 px-3 backdrop-blur-md sm:px-8">
-      <a href="#home" className="glow-text font-display text-lg font-extrabold [--glow:#d1143c] sm:text-3xl">{brand}</a>
-      <ul className="flex gap-3 text-base sm:gap-8 sm:text-xl">
+    <nav aria-label="main" className="fixed inset-x-2 top-2 z-20 flex h-14 items-center justify-between rounded-full border border-paper/15 bg-black/75 px-4 backdrop-blur-md sm:inset-x-4 sm:top-3 sm:px-6">
+      <a href="#home" className="glow-text font-display text-base font-bold [--glow:#d1143c] sm:text-2xl">{brand}</a>
+      <ul className="flex gap-0.5 text-sm sm:gap-2 sm:text-base">
         {SECTIONS.map((id) => (
           <li key={id}>
             <a href={`#${id}`} aria-current={current === id ? 'true' : undefined}
-              className={`border-b-2 pb-1 transition ${current === id ? 'glow-text border-gold text-paper' : 'border-transparent text-mute hover:text-paper'}`}>
+              className={`block rounded-full px-1.5 py-1 transition sm:px-4 ${current === id ? 'bg-paper/12 font-bold text-paper' : 'text-mute hover:text-paper'}`}>
               {id}
             </a>
           </li>

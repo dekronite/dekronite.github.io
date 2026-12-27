@@ -17,7 +17,7 @@ export default function Presence({ presence, className = '' }) {
   return (
     <div className={`frame flex items-center gap-3 px-4 py-3 [--glow:#5865f2] ${className}`} aria-label="current discord activity">
       {image
-        ? <img src={image} alt="" className="size-12 rounded" />
+        ? <img src={image} alt="" className="size-12 rounded-xl" />
         : <span className={`size-3 shrink-0 rounded-full ${dots[presence.data?.discord_status] ?? 'bg-zinc-500'}`} />}
       {presence.loading
         ? <span className="skeleton h-5 w-40" />

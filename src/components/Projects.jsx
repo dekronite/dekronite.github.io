@@ -125,7 +125,7 @@ export default function Projects({ config, github, contributions }) {
     <section id="projects" className="section [--glow:#7c3aed]" aria-labelledby="projects-title">
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 min-[900px]:grid-cols-[2.2fr_1fr]">
         <div className="min-w-0">
-          <h2 id="projects-title" className="glow-text mb-5 font-display text-3xl font-extrabold sm:text-5xl">projects, my github</h2>
+          <h2 id="projects-title" className="glow-text mb-5 font-display text-3xl font-bold sm:text-5xl">projects, my github</h2>
           {status !== 'ok' && status !== 'loading' && (
             <p role="status" className="mb-3 text-gold">
               {status === 'stale' ? 'github is unreachable, showing saved data. ' : limited ? 'github rate limit reached. ' : 'could not load github. '}
