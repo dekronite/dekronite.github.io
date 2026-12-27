@@ -8,7 +8,7 @@ const embed = (url) =>
 export default function Player({ music, track }) {
   const { status, playing, blocked, time, volume } = music
   return (
-    <aside aria-label="music player" className="frame !fixed right-3 bottom-3 left-3 z-40 px-4 py-3 [--glow:#d1143c] sm:left-auto sm:w-80">
+    <aside aria-label="music player" className="frame !fixed right-3 bottom-3 left-3 z-40 px-4 py-3 sm:left-auto sm:w-80">
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1 leading-tight">
           <p className="truncate font-display text-base">{track.title}</p>
@@ -37,7 +37,6 @@ export default function Player({ music, track }) {
         <input type="range" aria-label="volume" min="0" max="1" step="0.05" value={volume}
           onChange={(e) => music.setVolume(Number(e.target.value))} className="h-3 w-24 accent-gold" />
       </label>
-      {/* must stay in the page to play. only shown if the browser wants a tap on it */}
       <iframe ref={music.frame} title="soundcloud player" src={embed(track.url)} allow="autoplay" tabIndex={blocked ? 0 : -1}
         className={blocked ? 'mt-2 h-20 w-full rounded-xl' : 'pointer-events-none absolute size-px opacity-0'} />
     </aside>

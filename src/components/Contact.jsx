@@ -3,7 +3,7 @@ import Avatar from './Avatar.jsx'
 import Icon from './Icon.jsx'
 import Presence from './Presence.jsx'
 
-function Tile({ icon, label, url, glow, onCopy, copy }) {
+function Tile({ icon, label, url, onCopy, copy }) {
   const body = (
     <>
       <Icon name={icon} className="size-9" />
@@ -12,7 +12,7 @@ function Tile({ icon, label, url, glow, onCopy, copy }) {
   )
   const shape = 'frame flex h-24 w-full flex-col items-center justify-center gap-1'
   return (
-    <li className="relative" style={{ '--glow': glow }}>
+    <li className="relative">
       {url
         ? <a href={url} target="_blank" rel="noopener noreferrer" className={`${shape} lift`}>{body}</a>
         : <span className={`${shape} opacity-60`}>{body}<span className="text-sm text-mute">not linked yet</span></span>}
@@ -35,19 +35,19 @@ export default function Contact({ config, presence, onCopy }) {
     : config.avatarUrl
 
   return (
-    <section id="contact" className="section [--glow:#d1143c]" aria-labelledby="contact-title">
+    <section id="contact" className="section" aria-labelledby="contact-title">
       <img src={asset(config.art.contact)} alt="c.c. and lelouch lying together, his mask beside them" loading="lazy"
-        className="absolute inset-0 size-full scale-110 object-cover object-[35%_center] [translate:calc(var(--mx,0)*-22px)_calc(var(--my,0)*-14px)]" />
+        className="absolute inset-0 size-full object-cover object-[35%_center]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(0_0_0/0.25),rgb(0_0_0/0.75))]" />
-      <div className="relative mx-auto flex w-full max-w-md flex-col items-center gap-4 self-end">
+      <div className="relative mx-auto flex w-full max-w-md flex-col items-center gap-4">
         <h2 id="contact-title" className="sr-only">contact</h2>
-        <Avatar src={avatar} name={config.username} className="size-28 rounded-full border-2 border-gold shadow-[0_0_40px_var(--glow)]" />
-        <p className="glow-text font-display text-2xl [--glow:#000]">{user?.global_name || config.username}</p>
+        <Avatar src={avatar} name={config.username} className="size-28 rounded-full border-2 border-gold" />
+        <p className="font-display text-2xl">{user?.global_name || config.username}</p>
         <Presence presence={presence} className="w-full" />
         <ul className="grid w-full grid-cols-3 gap-3">
-          <Tile icon="discord" label="discord" url={discord} glow="#5865f2" onCopy={onCopy} copy={config.discordHandle || discord} />
-          <Tile icon="tiktok" label="tiktok" url={config.tiktokUrl} glow="#d1143c" />
-          <Tile icon="github" label="github" url={github} glow="#9d5cff" onCopy={onCopy} copy={config.githubUsername} />
+          <Tile icon="discord" label="discord" url={discord} onCopy={onCopy} copy={config.discordHandle || discord} />
+          <Tile icon="tiktok" label="tiktok" url={config.tiktokUrl} />
+          <Tile icon="github" label="github" url={github} onCopy={onCopy} copy={config.githubUsername} />
         </ul>
       </div>
     </section>

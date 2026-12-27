@@ -15,7 +15,6 @@ function loadApi() {
   })
 }
 
-// drives the soundcloud embed. status: loading, ready, error
 export function useMusic() {
   const frame = useRef(null)
   const widget = useRef(null)
@@ -51,7 +50,6 @@ export function useMusic() {
     return () => { alive = false; clearTimeout(fail) }
   }, [])
 
-  // some browsers only allow a tap inside the embed itself, so show it if play does nothing
   useEffect(() => {
     if (playing || status !== 'ready') return
     const timer = setTimeout(() => wanted.current && setBlocked(true), 3000)
@@ -74,7 +72,7 @@ export function useMusic() {
     volumeRef.current = v
     setVolumeState(v)
     widget.current?.setVolume(v * 100)
-    try { localStorage.setItem('volume', v) } catch { /* private mode */ }
+    try { localStorage.setItem('volume', v) } catch {}
   }
 
   const seek = (s) => {

@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
 
-// live discord presence via https://github.com/Phineas/lanyard
-// works once the account has joined https://discord.gg/lanyard
 export function useLanyard(id) {
   const [state, setState] = useState({ loading: Boolean(id), data: null })
 

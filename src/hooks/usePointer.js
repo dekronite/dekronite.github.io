@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 
-// eases the pointer position into css variables, so no react re-renders
 export function usePointer() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return

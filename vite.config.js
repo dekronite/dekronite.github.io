@@ -3,9 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { CONFIG } from './src/config.js'
 
-// writes meta tags into the static html, since link scrapers do not run js
 function meta() {
-  // the pages workflow passes the real address
   const site = (process.env.SITE_URL || CONFIG.siteUrl).replace(/\/$/, '')
   const image = `${site}/og.png`
   const tag = (attrs) => ({ tag: 'meta', attrs, injectTo: 'head' })

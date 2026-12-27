@@ -18,7 +18,6 @@ function pick(repos, featured, max) {
   return repos.filter((r) => !r.fork || rank(r) < featured.length).sort((a, b) => rank(a) - rank(b)).slice(0, max)
 }
 
-// one repo at a time, scroll or swipe sideways
 function Repos({ repos }) {
   const track = useRef(null)
   const [at, setAt] = useState(0)
@@ -61,7 +60,7 @@ function Repos({ repos }) {
   )
 }
 
-function Numbers({ github, contributions }) {
+function Numbers({ github, contributions, profile }) {
   const rows = [
     ['followers', github.user?.followers],
     ['public repos', github.user?.repos],
@@ -69,27 +68,27 @@ function Numbers({ github, contributions }) {
     ['this year', contributions],
   ]
   return (
-    <div className="frame flex h-full flex-col p-4 sm:h-64">
+    <a href={profile} target="_blank" rel="noopener noreferrer" className="frame lift flex h-full flex-col p-4 sm:h-64">
       <h3 className="font-display text-xl">stats</h3>
       <dl className="mt-2 flex flex-1 flex-col justify-around">
         {rows.map(([label, value]) => (
           <div key={label} className="flex items-baseline justify-between border-b border-paper/10">
             <dt className="text-mute">{label}</dt>
-            <dd className="glow-text font-display text-2xl">{value ?? '...'}</dd>
+            <dd className="font-display text-2xl">{value ?? '...'}</dd>
           </div>
         ))}
       </dl>
-    </div>
+    </a>
   )
 }
 
-function Languages({ repos }) {
+function Languages({ repos, profile }) {
   const counts = {}
   for (const r of repos) if (r.language && !r.fork) counts[r.language] = (counts[r.language] ?? 0) + 1
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 4)
   const total = top.reduce((n, [, c]) => n + c, 0)
   return (
-    <div className="frame flex h-full flex-col p-4 sm:h-64">
+    <a href={`${profile}?tab=repositories`} target="_blank" rel="noopener noreferrer" className="frame lift flex h-full flex-col p-4 sm:h-64">
       <h3 className="font-display text-xl">languages</h3>
       {!total && <p className="mt-3 text-mute">no language data yet</p>}
       <ul className="mt-2 flex flex-1 flex-col justify-around">
@@ -97,19 +96,19 @@ function Languages({ repos }) {
           <li key={l}>
             <span className="flex justify-between text-base"><span>{l}</span><span className="text-mute">{Math.round((c / total) * 100)}%</span></span>
             <span className="block h-1.5 rounded-full bg-paper/10">
-              <span className="block h-full rounded-full" style={{ width: `${(c / total) * 100}%`, background: colorOf(l), boxShadow: `0 0 10px ${colorOf(l)}` }} />
+              <span className="block h-full rounded-full" style={{ width: `${(c / total) * 100}%`, background: colorOf(l) }} />
             </span>
           </li>
         ))}
       </ul>
-    </div>
+    </a>
   )
 }
 
 function Snake({ url, username }) {
   const [src, setSrc] = useState(url || asset('/snake.svg'))
   return (
-    <a href={`https://github.com/${username}`} target="_blank" rel="noopener noreferrer" className="frame lift mt-4 block p-3 [--glow:#d1143c]">
+    <a href={`https://github.com/${username}`} target="_blank" rel="noopener noreferrer" className="frame lift mt-4 block p-3">
       <img src={src} width="748" height="104" alt="snake eating my contribution graph" onError={() => setSrc(asset('/snake.svg'))} className="h-auto w-full" />
     </a>
   )
@@ -123,10 +122,10 @@ export default function Projects({ config, github, contributions }) {
     : config.featuredRepos.map((r) => ({ name: r, url: `${profile}/${r}`, description: 'details unavailable, open on github' }))
 
   return (
-    <section id="projects" className="section [--glow:#7c3aed]" aria-labelledby="projects-title">
+    <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 min-[900px]:grid-cols-[2.2fr_1fr]">
         <div className="min-w-0">
-          <h2 id="projects-title" className="glow-text mb-5 font-display text-3xl font-bold sm:text-5xl">projects, my github</h2>
+          <h2 id="projects-title" className="mb-5 font-display text-3xl font-bold sm:text-5xl">projects, my github</h2>
           {status !== 'ok' && status !== 'loading' && (
             <p role="status" className="mb-3 text-gold">
               {status === 'stale' ? 'github is unreachable, showing saved data. ' : limited ? 'github rate limit reached. ' : 'could not load github. '}
@@ -135,14 +134,14 @@ export default function Projects({ config, github, contributions }) {
           )}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {status === 'loading' ? <div className="skeleton h-64" role="status" aria-label="loading repositories" /> : <Repos repos={shown} />}
-            <Numbers github={github} contributions={contributions} />
-            <Languages repos={repos} />
+            <Numbers github={github} contributions={contributions} profile={profile} />
+            <Languages repos={repos} profile={profile} />
           </div>
           <Snake url={config.snakeUrl} username={config.githubUsername} />
         </div>
         <div className="flex justify-center">
           <img src={asset(config.art.projects)} alt="c.c. standing with one arm across her waist" loading="lazy"
-            className="follow figure h-[44svh] w-auto object-contain [--glow:#7fbf4d] min-[900px]:h-[72svh]" />
+            className="follow figure h-[44svh] w-auto object-contain min-[900px]:h-[72svh]" />
         </div>
       </div>
     </section>

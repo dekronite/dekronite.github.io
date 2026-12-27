@@ -16,7 +16,6 @@ html { background: #000; color-scheme: dark; scroll-behavior: smooth; scroll-sna
 @media (min-width: 900px) and (min-height: 640px) { html { scroll-snap-type: y mandatory; } }
 body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; color: var(--color-paper); -webkit-font-smoothing: antialiased; }
 
-/* custom cursor, hotspot top left */
 *, *::before, *::after { cursor: url('/cursor.cur'), url('/cursor.png'), auto !important; }
 
 :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
@@ -25,23 +24,17 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; color: va
   display: flex; align-items: center; padding: 5.5rem 1.25rem 7.5rem; }
 @media (min-width: 900px) { .section { padding: 5rem 5vw 2rem; } }
 
-.glow-text { text-shadow: 0 0 14px color-mix(in srgb, var(--glow, #9d5cff) 45%, transparent); }
-
-/* rounded panel. --glow tints its light */
 .frame { position: relative; border: 1px solid rgb(237 231 217 / 0.14); border-radius: 1.5rem;
   background: rgb(18 12 28 / 0.8);
-  box-shadow: 0 10px 30px -18px var(--glow, #9d5cff);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  transition: box-shadow .25s, border-color .25s, transform .25s; }
-.lift:hover, .lift:focus-visible { transform: translateY(-3px); border-color: rgb(212 175 55 / 0.7); box-shadow: 0 14px 34px -16px var(--glow, #9d5cff); }
+  transition: border-color .25s, transform .25s; }
+.lift:hover, .lift:focus-visible { transform: translateY(-3px); border-color: rgb(212 175 55 / 0.7); }
 
-/* art that follows the pointer. --mx and --my run from -1 to 1 */
 .follow { transform: perspective(900px)
     translate3d(calc(var(--mx, 0) * var(--reach, 26px)), calc(var(--my, 0) * var(--reach, 26px) * 0.6), 0)
     rotateY(calc(var(--mx, 0) * 7deg)) rotateX(calc(var(--my, 0) * -4deg)); }
-.hero-art { transform: scale(1.06) translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -10px), 0); transform-origin: right bottom; }
-.figure { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--glow) 45%, transparent)); transition: filter .3s, scale .3s; }
-.figure:hover { filter: drop-shadow(0 0 18px color-mix(in srgb, var(--glow) 65%, transparent)); scale: 1.02; }
+.figure { transition: scale .3s; }
+.figure:hover { scale: 1.02; }
 
 .hide-scrollbar { scrollbar-width: none; }
 .skeleton { background: rgb(237 231 217 / 0.1); border-radius: 999px; animation: pulse 1.6s ease-in-out infinite; }
@@ -51,5 +44,4 @@ body { margin: 0; font-family: var(--font-sans); font-size: 1.0625rem; color: va
   html { scroll-behavior: auto; scroll-snap-type: y proximity; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .follow { transform: none; }
-  .hero-art { transform: none; }
 }

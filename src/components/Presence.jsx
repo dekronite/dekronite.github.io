@@ -15,7 +15,7 @@ function describe(data) {
 export default function Presence({ presence, className = '' }) {
   const { title, text, image } = describe(presence.data)
   return (
-    <div className={`frame flex items-center gap-3 px-4 py-3 [--glow:#5865f2] ${className}`} aria-label="current discord activity">
+    <div className={`frame flex items-center gap-3 px-4 py-3 ${className}`} aria-label="current discord activity">
       {image
         ? <img src={image} alt="" className="size-12 rounded-xl" />
         : <span className={`size-3 shrink-0 rounded-full ${dots[presence.data?.discord_status] ?? 'bg-zinc-500'}`} />}

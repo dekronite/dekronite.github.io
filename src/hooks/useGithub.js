@@ -19,7 +19,6 @@ async function get(url) {
   return res.json()
 }
 
-// status: loading, ok, stale (old cache), error
 export function useGithub(username) {
   const key = `github:v2:${username}`
   const [state, setState] = useState(() => {
@@ -44,7 +43,7 @@ export function useGithub(username) {
             stars: x.stargazers_count, forks: x.forks_count, fork: x.fork, updated: x.pushed_at,
           })),
         }
-        try { localStorage.setItem(key, JSON.stringify(data)) } catch { /* storage full or blocked */ }
+        try { localStorage.setItem(key, JSON.stringify(data)) } catch {}
         if (alive) setState({ status: 'ok', ...data })
       })
       .catch((error) => {

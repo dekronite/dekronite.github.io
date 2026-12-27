@@ -19,7 +19,6 @@ async function copyText(text) {
     await navigator.clipboard.writeText(text)
     return true
   } catch {
-    // older browsers and plain http
     const area = Object.assign(document.createElement('textarea'), { value: text })
     document.body.append(area)
     area.select()
@@ -40,13 +39,12 @@ export default function App() {
   const contributions = useContributions(CONFIG.contributionsApi, CONFIG.githubUsername)
   usePointer()
 
-  // hold the page still behind the enter screen
   useEffect(() => {
     document.documentElement.style.overflow = entered ? '' : 'hidden'
   }, [entered])
 
-  const enter = (sound) => {
-    if (sound) music.play()
+  const enter = () => {
+    music.play()
     setEntered(true)
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setTimeout(() => setGate(false), still ? 0 : 700)
