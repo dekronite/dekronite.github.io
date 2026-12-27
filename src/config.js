@@ -27,7 +27,7 @@ export const CONFIG = {
 
   discordId: '549560988140175370',
   discordHandle: '',
-  tiktokUrl: '',
+  tiktokUrl: 'https://www.tiktok.com/@7657286269886170135',
 
   githubUsername: 'dekronite',
   avatarUrl: 'https://avatars.githubusercontent.com/u/200502339?v=4',
@@ -36,8 +36,8 @@ export const CONFIG = {
   snakeUrl: 'https://raw.githubusercontent.com/dekronite/dekronite/main/snake.svg',
   contributionsApi: 'https://github-contributions-api.jogruber.de/v4/',
 
-  siteUrl: 'https://lethargic.site',
+  siteUrl: 'https://dekronite.github.io',
   title: 'lelouch.site',
-  description: 'dekronite. low level stuff, game dev and linux.',
+  description: 'i love vivi',
   themeColor: '#d1143c',
 }
