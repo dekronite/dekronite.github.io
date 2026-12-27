@@ -35,7 +35,7 @@ function Art({ large, small, largeText, smallText }) {
       {large && failed !== large
         ? <img src={large} alt={largeText || ''} title={largeText} onError={() => setFailed(large)} className="size-14 rounded-xl object-cover" />
         : <span className="flex size-14 items-center justify-center rounded-xl bg-paper/10"><Icon name="game" className="size-7" /></span>}
-      {small && <img src={small} alt={smallText || ''} title={smallText} onError={(e) => { e.currentTarget.hidden = true }} className="absolute -right-1 -bottom-1 size-6 rounded-full border-2 border-[#15101c]" />}
+      {small && <img src={small} alt={smallText || ''} title={smallText} onError={(e) => { e.currentTarget.hidden = true }} className="absolute -right-1 -bottom-1 size-6 rounded-full border-2 border-black" />}
     </span>
   )
 }

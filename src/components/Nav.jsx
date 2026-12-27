@@ -15,7 +15,7 @@ export default function Nav({ brand }) {
   }, [])
 
   return (
-    <nav aria-label="main" className="fixed inset-x-2 top-2 z-20 flex h-14 items-center justify-between rounded-full bg-[#15101c] px-4 sm:inset-x-4 sm:top-3 sm:px-6">
+    <nav aria-label="main" className="fixed inset-x-2 top-2 z-20 flex h-14 items-center justify-between rounded-full border border-paper/15 bg-black px-4 sm:inset-x-4 sm:top-3 sm:px-6">
       <a href="#home" className="font-display text-base font-bold sm:text-2xl">{brand}</a>
       <ul className="flex gap-0.5 text-sm sm:gap-2 sm:text-base">
         {SECTIONS.map((id) => (

@@ -1,5 +1,5 @@
 import { asset } from '../lib/asset.js'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon.jsx'
 
 const colors = {
@@ -24,7 +24,7 @@ function Repos({ repos }) {
   const go = (by) => track.current.scrollBy({ left: by * track.current.clientWidth })
 
   return (
-    <div className="frame flex h-64 flex-col sm:col-span-1" aria-label="repositories" role="group">
+    <div className="frame flex h-64 min-w-0 flex-col" aria-label="repositories" role="group">
       <ul ref={track} tabIndex={0} aria-label="repository cards, scroll sideways"
         onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
         className="hide-scrollbar flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto scroll-smooth">
@@ -68,7 +68,7 @@ function Numbers({ github, contributions, profile }) {
     ['this year', contributions],
   ]
   return (
-    <a href={profile} target="_blank" rel="noopener noreferrer" className="press flex h-full flex-col p-2 sm:h-64">
+    <a href={profile} target="_blank" rel="noopener noreferrer" className="frame lift flex h-full flex-col p-4 sm:h-64">
       <h3 className="font-display text-xl">stats</h3>
       <dl className="mt-2 flex flex-1 flex-col justify-around">
         {rows.map(([label, value]) => (
@@ -88,7 +88,7 @@ function Languages({ repos, profile }) {
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 4)
   const total = top.reduce((n, [, c]) => n + c, 0)
   return (
-    <a href={`${profile}?tab=repositories`} target="_blank" rel="noopener noreferrer" className="press flex h-full flex-col p-2 sm:h-64">
+    <a href={`${profile}?tab=repositories`} target="_blank" rel="noopener noreferrer" className="frame lift flex h-full flex-col p-4 sm:h-64">
       <h3 className="font-display text-xl">languages</h3>
       {!total && <p className="mt-3 text-mute">no language data yet</p>}
       <ul className="mt-2 flex flex-1 flex-col justify-around">
@@ -105,11 +105,26 @@ function Languages({ repos, profile }) {
   )
 }
 
+const blacken = (svg) => svg.replaceAll('#140a1e', '#000000').replaceAll('#221530', '#141414')
+
 function Snake({ url, username }) {
-  const [src, setSrc] = useState(url || asset('/snake.svg'))
+  const [src, setSrc] = useState('')
+
+  useEffect(() => {
+    let alive = true
+    const load = (from) => fetch(from).then((r) => (r.ok ? r.text() : Promise.reject()))
+    load(url || asset('/snake.svg'))
+      .catch(() => load(asset('/snake.svg')))
+      .then((svg) => alive && setSrc(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(blacken(svg))}`))
+      .catch(() => {})
+    return () => { alive = false }
+  }, [url])
+
   return (
-    <a href={`https://github.com/${username}`} target="_blank" rel="noopener noreferrer" className="press mt-5 block">
-      <img src={src} width="748" height="104" alt="snake eating my contribution graph" onError={() => setSrc(asset('/snake.svg'))} className="h-auto w-full rounded-2xl" />
+    <a href={`https://github.com/${username}`} target="_blank" rel="noopener noreferrer" className="frame lift mt-5 block p-3">
+      {src
+        ? <img src={src} width="748" height="104" alt="snake eating my contribution graph" className="h-auto w-full" />
+        : <span className="block aspect-[748/104]" />}
     </a>
   )
 }
@@ -132,7 +147,7 @@ export default function Projects({ config, github, contributions }) {
               <button onClick={retry} className="underline underline-offset-4">try again</button>
             </p>
           )}
-          <div className="reveal grid grid-cols-1 gap-6 sm:grid-cols-[1.4fr_1fr_1fr]" style={{ '--i': 1 }}>
+          <div className="reveal grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]" style={{ '--i': 1 }}>
             {status === 'loading' ? <div className="skeleton h-64" role="status" aria-label="loading repositories" /> : <Repos repos={shown} />}
             <Numbers github={github} contributions={contributions} profile={profile} />
             <Languages repos={repos} profile={profile} />
