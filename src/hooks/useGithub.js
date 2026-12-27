@@ -21,7 +21,7 @@ async function get(url) {
 
 // status: loading, ok, stale (old cache), error
 export function useGithub(username) {
-  const key = `github:${username}`
+  const key = `github:v2:${username}`
   const [state, setState] = useState(() => {
     const cached = readCache(key)
     return cached && Date.now() - cached.at < TTL
@@ -38,7 +38,7 @@ export function useGithub(username) {
       .then(([u, r]) => {
         const data = {
           at: Date.now(),
-          user: { avatar: u.avatar_url, name: u.name || u.login, bio: u.bio, followers: u.followers, repos: u.public_repos },
+          user: { avatar: u.avatar_url, name: u.name || u.login, bio: u.bio, followers: u.followers, repos: u.public_repos, created: u.created_at },
           repos: r.map((x) => ({
             name: x.name, url: x.html_url, description: x.description, language: x.language,
             stars: x.stargazers_count, forks: x.forks_count, fork: x.fork, updated: x.pushed_at,
