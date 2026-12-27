@@ -1,79 +1,103 @@
-import { useEffect, useState } from 'react'
-import { useGithub } from '../hooks/useGithub.js'
-import { Avatar } from './Identity.jsx'
+import { useRef, useState } from 'react'
 import Icon from './Icon.jsx'
 
-const languageColors = {
+const colors = {
   C: '#8a8f98', 'C#': '#2ea043', 'C++': '#f34b7d', Rust: '#dea584', Shell: '#89e051', Nix: '#7e7eff',
   Python: '#4b8bbe', JavaScript: '#f1e05a', TypeScript: '#3178c6', Lua: '#5b6ee1', QML: '#44a51c',
-  HTML: '#e34c26', CSS: '#8a63d2', Makefile: '#427819',
+  HTML: '#e34c26', CSS: '#8a63d2',
 }
-const colorOf = (l) => languageColors[l] ?? '#b79be0'
-
-const date = (iso) => iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''
+const colorOf = (l) => colors[l] ?? '#9d5cff'
+const date = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 
 function pick(repos, featured, max) {
   const rank = (r) => {
     const i = featured.findIndex((f) => f.toLowerCase() === r.name.toLowerCase())
     return i === -1 ? featured.length : i
   }
-  return repos
-    .filter((r) => !r.fork || rank(r) < featured.length)
-    .sort((a, b) => rank(a) - rank(b))
-    .slice(0, max)
+  return repos.filter((r) => !r.fork || rank(r) < featured.length).sort((a, b) => rank(a) - rank(b)).slice(0, max)
 }
 
-function Contributions({ api, username }) {
-  const [data, setData] = useState(undefined)
-
-  useEffect(() => {
-    let alive = true
-    fetch(`${api}${encodeURIComponent(username)}?y=last`, { signal: AbortSignal.timeout(8000) })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => alive && setData(d))
-      .catch(() => alive && setData(null))
-    return () => { alive = false }
-  }, [api, username])
-
-  if (data === undefined) return <div className="skeleton h-20" aria-label="loading contributions" />
-  if (!data?.contributions?.length) return <p className="text-sm text-mute">contribution graph unavailable right now.</p>
-
-  // whole weeks only, so rows stay lined up with weekdays
-  const all = data.contributions
-  const offset = new Date(all[0].date).getUTCDay()
-  const cells = [...Array(offset).fill(null), ...all]
-  const recent = cells.slice(Math.max(0, Math.ceil(cells.length / 7) - 30) * 7)
-  const shade = ['bg-paper/8', 'bg-crimson/30', 'bg-crimson/55', 'bg-crimson/80', 'bg-[#ff6b81]']
+// one repo at a time, scroll or swipe sideways
+function Repos({ repos }) {
+  const track = useRef(null)
+  const [at, setAt] = useState(0)
+  const go = (by) => track.current.scrollBy({ left: by * track.current.clientWidth })
 
   return (
-    <figure>
-      <div className="grid grid-flow-col grid-rows-7 gap-[3px]" aria-hidden="true">
-        {recent.map((d, i) => d
-          ? <span key={d.date} title={`${d.count} on ${d.date}`} className={`aspect-square rounded-[2px] ${shade[d.level]}`} />
-          : <span key={i} />)}
+    <div className="frame flex h-64 flex-col" aria-label="repositories" role="group">
+      <ul ref={track} tabIndex={0} aria-label="repository cards, scroll sideways"
+        onScroll={(e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+        className="hide-scrollbar flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto scroll-smooth">
+        {repos.map((r) => (
+          <li key={r.name} className="w-full shrink-0 snap-start">
+            <a href={r.url} target="_blank" rel="noopener noreferrer" className="flex h-full flex-col gap-2 p-4">
+              <span className="flex items-center justify-between gap-2 font-display text-xl">
+                <span className="truncate">{r.name}</span><Icon name="external" />
+              </span>
+              <span className="line-clamp-3 flex-1 text-mute">{r.description || 'no description yet'}</span>
+              {r.updated && (
+                <span className="text-base text-mute">
+                  <span className="flex flex-wrap items-center gap-x-3">
+                    {r.language && (
+                      <span className="flex items-center gap-1"><span className="size-2 rounded-full" style={{ background: colorOf(r.language) }} />{r.language}</span>
+                    )}
+                    <span className="flex items-center gap-1"><Icon name="star" className="size-3" />{r.stars}<span className="sr-only"> stars</span></span>
+                    <span className="flex items-center gap-1"><Icon name="fork" className="size-3" />{r.forks}<span className="sr-only"> forks</span></span>
+                  </span>
+                  updated {date(r.updated)}
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="flex items-center justify-between border-t border-gold/20 px-2 py-1">
+        <button onClick={() => go(-1)} disabled={at === 0} aria-label="previous repository" className="p-2 text-gold disabled:opacity-30"><Icon name="left" /></button>
+        <span className="text-base text-mute">{repos.length ? at + 1 : 0} of {repos.length}</span>
+        <button onClick={() => go(1)} disabled={at >= repos.length - 1} aria-label="next repository" className="p-2 text-gold disabled:opacity-30"><Icon name="right" /></button>
       </div>
-      <figcaption className="mt-2 text-sm text-mute">
-        {data.total?.lastYear ?? 0} contributions in the last year
-      </figcaption>
-    </figure>
+    </div>
+  )
+}
+
+function Numbers({ github, contributions }) {
+  const rows = [
+    ['followers', github.user?.followers],
+    ['public repos', github.user?.repos],
+    ['stars', github.user ? github.repos.reduce((n, r) => n + r.stars, 0) : undefined],
+    ['this year', contributions],
+  ]
+  return (
+    <div className="frame flex h-full flex-col p-4 sm:h-64">
+      <h3 className="font-display text-xl">stats</h3>
+      <dl className="mt-2 flex flex-1 flex-col justify-around">
+        {rows.map(([label, value]) => (
+          <div key={label} className="flex items-baseline justify-between border-b border-paper/10">
+            <dt className="text-mute">{label}</dt>
+            <dd className="glow-text font-display text-2xl">{value ?? '...'}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   )
 }
 
 function Languages({ repos }) {
   const counts = {}
   for (const r of repos) if (r.language && !r.fork) counts[r.language] = (counts[r.language] ?? 0) + 1
-  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5)
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 4)
   const total = top.reduce((n, [, c]) => n + c, 0)
-  if (!total) return null
   return (
-    <div>
-      <div className="flex h-2 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
-        {top.map(([l, c]) => <span key={l} style={{ width: `${(c / total) * 100}%`, background: colorOf(l) }} />)}
-      </div>
-      <ul className="mt-2 flex flex-wrap gap-x-3 text-sm text-mute" aria-label="main language of my repositories">
+    <div className="frame flex h-full flex-col p-4 sm:h-64">
+      <h3 className="font-display text-xl">languages</h3>
+      {!total && <p className="mt-3 text-mute">no language data yet</p>}
+      <ul className="mt-2 flex flex-1 flex-col justify-around">
         {top.map(([l, c]) => (
-          <li key={l} className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full" style={{ background: colorOf(l) }} />{l} {Math.round((c / total) * 100)}%
+          <li key={l}>
+            <span className="flex justify-between text-base"><span>{l}</span><span className="text-mute">{Math.round((c / total) * 100)}%</span></span>
+            <span className="block h-1.5 rounded-full bg-paper/10">
+              <span className="block h-full rounded-full" style={{ width: `${(c / total) * 100}%`, background: colorOf(l), boxShadow: `0 0 10px ${colorOf(l)}` }} />
+            </span>
           </li>
         ))}
       </ul>
@@ -81,92 +105,45 @@ function Languages({ repos }) {
   )
 }
 
-function RepoCard({ repo }) {
+function Snake({ url, username }) {
+  const [src, setSrc] = useState(url || '/snake.svg')
   return (
-    <li>
-      <a href={repo.url} target="_blank" rel="noopener noreferrer"
-        className="flex h-full flex-col gap-2 rounded-xl border border-paper/10 bg-ink/40 p-4 transition hover:-translate-y-0.5 hover:border-gold/50">
-        <span className="flex items-center justify-between gap-2 font-semibold">
-          <span className="truncate">{repo.name}</span>
-          <Icon name="external" className="size-3.5 text-mute" />
-        </span>
-        <span className="line-clamp-2 flex-1 text-sm text-mute">{repo.description || 'no description yet'}</span>
-        {repo.updated && (
-          <>
-            <span className="flex flex-wrap items-center gap-x-3 text-xs text-mute">
-              {repo.language && (
-                <span className="flex items-center gap-1">
-                  <span className="size-2 rounded-full" style={{ background: colorOf(repo.language) }} />{repo.language}
-                </span>
-              )}
-              <span className="flex items-center gap-1"><Icon name="star" className="size-3" />{repo.stars}<span className="sr-only"> stars</span></span>
-              <span className="flex items-center gap-1"><Icon name="fork" className="size-3" />{repo.forks}<span className="sr-only"> forks</span></span>
-            </span>
-            <span className="text-xs text-mute">updated {date(repo.updated)}</span>
-          </>
-        )}
-      </a>
-    </li>
+    <a href={`https://github.com/${username}`} target="_blank" rel="noopener noreferrer" className="frame lift mt-4 block p-3 [--glow:#d1143c]">
+      <img src={src} width="748" height="104" alt="snake eating my contribution graph" onError={() => setSrc('/snake.svg')} className="h-auto w-full" />
+    </a>
   )
 }
 
-export default function Projects({ config }) {
-  const name = config.githubUsername
-  const { status, user, repos, limited, retry } = useGithub(name)
-  const profile = `https://github.com/${name}`
-
-  if (status === 'loading') {
-    return (
-      <div className="space-y-4" role="status">
-        <span className="sr-only">loading github data</span>
-        <div className="skeleton h-28" />
-        <div className="grid gap-3 sm:grid-cols-2">
-          {[0, 1, 2, 3].map((i) => <div key={i} className="skeleton h-32" />)}
-        </div>
-      </div>
-    )
-  }
-
-  // with no data at all, still link to the featured repos
+export default function Projects({ config, github, contributions }) {
+  const { status, repos, limited, retry } = github
+  const profile = `https://github.com/${config.githubUsername}`
   const shown = repos.length
     ? pick(repos, config.featuredRepos, config.maxRepos)
     : config.featuredRepos.map((r) => ({ name: r, url: `${profile}/${r}`, description: 'details unavailable, open on github' }))
 
   return (
-    <div className="space-y-5">
-      {status !== 'ok' && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-sm" role="status">
-          <span>
-            {status === 'stale' ? 'github is unreachable, showing saved data.'
-              : limited ? 'github rate limit reached, try again later.'
-              : 'could not load github.'}
-          </span>
-          <button type="button" onClick={retry} className="cursor-pointer font-semibold text-gold underline underline-offset-4">try again</button>
+    <section id="projects" className="section [--glow:#7c3aed]" aria-labelledby="projects-title">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 min-[900px]:grid-cols-[2.2fr_1fr]">
+        <div className="min-w-0">
+          <h2 id="projects-title" className="glow-text mb-5 font-display text-3xl font-extrabold sm:text-5xl">projects, my github</h2>
+          {status !== 'ok' && status !== 'loading' && (
+            <p role="status" className="mb-3 text-gold">
+              {status === 'stale' ? 'github is unreachable, showing saved data. ' : limited ? 'github rate limit reached. ' : 'could not load github. '}
+              <button onClick={retry} className="underline underline-offset-4">try again</button>
+            </p>
+          )}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {status === 'loading' ? <div className="skeleton h-64" role="status" aria-label="loading repositories" /> : <Repos repos={shown} />}
+            <Numbers github={github} contributions={contributions} />
+            <Languages repos={repos} />
+          </div>
+          <Snake url={config.snakeUrl} username={config.githubUsername} />
         </div>
-      )}
-
-      <section aria-label="github profile" className="space-y-3">
-        <a href={profile} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl">
-          <Avatar src={user?.avatar ?? config.avatarUrl} name={name} className="size-12 rounded-xl" />
-          <span className="min-w-0">
-            <span className="flex items-center gap-1.5 font-semibold">{user?.name ?? name}<Icon name="external" className="size-3.5 text-mute" /></span>
-            <span className="block text-sm text-mute">{user?.bio ?? `@${name}`}</span>
-          </span>
-        </a>
-        {user && (
-          <p className="flex gap-4 text-sm text-mute">
-            <span><b className="text-paper">{user.followers}</b> followers</span>
-            <span><b className="text-paper">{user.repos}</b> public repos</span>
-            <span><b className="text-paper">{repos.reduce((n, r) => n + r.stars, 0)}</b> stars</span>
-          </p>
-        )}
-        {config.contributionsApi && <Contributions api={config.contributionsApi} username={name} />}
-        <Languages repos={repos} />
-      </section>
-
-      <ul className="grid gap-3 sm:grid-cols-2" aria-label="repositories">
-        {shown.map((r) => <RepoCard key={r.name} repo={r} />)}
-      </ul>
-    </div>
+        <div className="flex justify-center">
+          <img src={config.art.projects} alt="c.c. standing with one arm across her waist" loading="lazy"
+            className="follow figure h-[44svh] w-auto object-contain [--glow:#7fbf4d] min-[900px]:h-[72svh]" />
+        </div>
+      </div>
+    </section>
   )
 }

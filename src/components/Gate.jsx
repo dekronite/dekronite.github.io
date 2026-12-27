@@ -1,13 +1,6 @@
 import { useState } from 'react'
 
-const embers = Array.from({ length: 22 }, (_, i) => ({
-  left: `${(i * 47) % 100}%`,
-  size: 2 + (i % 3),
-  duration: `${12 + ((i * 7) % 11)}s`,
-  delay: `-${(i * 5) % 17}s`,
-}))
-
-export default function Gate({ name, hasSound, onEnter }) {
+export default function Gate({ title, art, onEnter }) {
   const [leaving, setLeaving] = useState(false)
 
   const enter = (sound) => {
@@ -17,24 +10,22 @@ export default function Gate({ name, hasSound, onEnter }) {
   }
 
   return (
-    <div onClick={() => enter(true)} role="dialog" aria-modal="true" aria-label="enter site"
-      className={`fixed inset-0 z-40 flex cursor-pointer flex-col items-center justify-center gap-6 overflow-hidden bg-ink transition-opacity duration-700 ${leaving ? 'pointer-events-none opacity-0' : ''}`}>
-      <div className="grain" />
-      {embers.map((e, i) => (
-        <span key={i} className="ember" aria-hidden="true"
-          style={{ left: e.left, width: e.size, height: e.size, animationDuration: e.duration, animationDelay: e.delay }} />
-      ))}
-      <p className="font-display text-6xl sm:text-7xl">{name}</p>
-      <button autoFocus className="relative cursor-pointer rounded-full border border-gold/40 px-6 py-2.5 text-gold hover:bg-gold/10"
-        onClick={(e) => { e.stopPropagation(); enter(true) }}>
-        click to enter
-      </button>
-      {hasSound && (
-        <button className="relative cursor-pointer text-sm text-mute underline underline-offset-4 hover:text-paper"
-          onClick={(e) => { e.stopPropagation(); enter(false) }}>
-          enter without sound
-        </button>
-      )}
+    <div role="dialog" aria-modal="true" aria-label="enter site" onClick={() => enter(true)}
+      className={`fixed inset-0 z-30 overflow-hidden bg-void transition-opacity duration-700 ${leaving ? 'pointer-events-none opacity-0' : ''}`}>
+      <img src={art} alt="" className="hero-art absolute inset-0 size-full object-cover object-[78%_top]" />
+      <div className="relative flex h-full flex-col items-center justify-center gap-16 px-4">
+        <h1 className="glow-text font-display text-5xl font-extrabold [--glow:#000] sm:text-7xl">{title}</h1>
+        <div className="flex flex-col items-center gap-3">
+          <button autoFocus onClick={(e) => { e.stopPropagation(); enter(true) }}
+            className="frame lift w-56 py-3 font-display text-xl [--glow:#b5e286]">
+            enter
+          </button>
+          <button onClick={(e) => { e.stopPropagation(); enter(false) }}
+            className="rounded bg-black/70 px-3 py-1 text-base text-mute underline underline-offset-4 hover:text-paper">
+            enter without music
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
