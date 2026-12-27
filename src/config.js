@@ -6,9 +6,9 @@ export const CONFIG = {
   welcome: 'welcome',
 
   about: [
-    'i mess with low level stuff and game dev. mostly c and rust on linux, nixos mostly.',
-    'right now i am learning c, c#, operating systems and game development, and building flint, a terminal code editor.',
-    'i like linux.',
+    'i enjoy using linux and learning more about technology',
+    'right now i am learning c, rust and python, and building flint, a terminal code editor',
+    'i love my wife<3',
   ],
   stack: ['c', 'c#', 'rust', 'bash', 'linux', 'nixos', 'git', 'vs code'],
 
